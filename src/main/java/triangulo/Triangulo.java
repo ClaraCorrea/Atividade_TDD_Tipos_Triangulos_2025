@@ -56,7 +56,9 @@ public class Triangulo {
      * @return Um lógico se é ou não um triângulo
      */
     public boolean eTriangulo() {
-       
+       if (getValorA() > 0 & getValorB() > 0 & getValorC() >0)
+           if (getValorA() < (getValorB() + getValorC()) & getValorB() < (getValorA() + getValorC()) & getValorC() < (getValorA() + getValorB()))
+             return true; // é triângul
        return false; //Não é triângulo       
     }
 
@@ -65,7 +67,14 @@ public class Triangulo {
      *
      * @return Um string com tipo do triângulo
      */
-    public String getTipo() {        
-        return "Não é triângulo";        
+    public String getTipo() {  
+        if(eTriangulo())
+            if (getValorA() == getValorB() & getValorA() == getValorC())
+                return "Equilátero";
+            else if (getValorA() != getValorB() & getValorA() != getValorC() & getValorB() != getValorC())
+                return "Escaleno";  
+            else if (getValorA() == getValorB() & getValorA() != getValorC() | getValorA() == getValorC() & getValorA() != getValorB() | getValorC() == getValorB() & getValorA() != getValorC())
+                return "Isósceles";
+        return "Não é triangulo";
     }
  }
